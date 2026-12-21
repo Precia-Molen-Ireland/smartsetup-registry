@@ -22,11 +22,17 @@ application:
 
 supported frameworks:
   rtl:
-    ide since: delphi12
+    # delphi12 here makes Smart Setup generate no package at all ("Can't find any packages").
+    ide since: delphi11
+    # Every platform GenMobile builds, because its .dpr names the bridge on all of them.
+    # Upstream supports Windows and Android; the core units are plain RTL and compile on the rest.
     platforms:
       - win32intel
       - win64intel
       - android64
+      - iosdevice64
+      - iossimulator64arm
+      - macos64arm
 
 packages:
   - AutopilotBridge: [runtime, rtl]
@@ -40,6 +46,10 @@ package definitions:
       - source:
           folder: Source\Bridge
           include file mask: 'Autopilot.Bridge.Core.pas;Autopilot.Bridge.Log.pas;Autopilot.Bridge.Commands.pas'
+
+package options:
+  # As in pmi.kastri: build every platform listed above, whatever the generated .dproj names.
+  ignore dproj platforms: true
 
 paths:
   # Autopilot.Bridge.Fmx / .Vcl and the transports compile from source in the app.
