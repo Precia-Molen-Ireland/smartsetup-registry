@@ -33,6 +33,7 @@ its next run through GitHub's ETag; there is nothing to rebuild locally.
 
 | id | source | notes |
 |---|---|---|
+| `gabrielmoraru.autopilot` | https://github.com/GabrielOnDelphi/Autopilot-for-Delphi | upstream, unmodified; bridge source on the library path (Win32, Win64, Android64), small generated package; its licence forbids redistributing it, so never fork or copy it |
 | `gdk.markdown4d` | https://github.com/GDKsoftware/Markdown4D | upstream has no tmsbuild.yaml, so the copy here is used |
 | `pmi.bi400` | https://github.com/Precia-Molen-Ireland/bi400-comms | private repo, needs org access; tmsbuild.yaml also lives in the repo |
 | `pmi.common` | https://github.com/Precia-Molen-Ireland/common | private repo; source-only units plus the jsonadapt package |

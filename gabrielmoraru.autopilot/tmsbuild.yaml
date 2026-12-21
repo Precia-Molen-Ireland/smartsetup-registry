@@ -1,0 +1,47 @@
+# TMS Smart Setup definition for Autopilot for Delphi (https://github.com/GabrielOnDelphi/Autopilot-for-Delphi).
+# Upstream, unmodified: its licence asks that it be fetched from that repository and not
+# redistributed, so this file only points at it. Upstream has no tmsbuild.yaml.
+#
+# An app links the bridge from source: Autopilot.Bridge.Fmx (or .Vcl) in its .dpr uses clause
+# and StartBridge before Application.Run. Without the AUTOPILOT define StartBridge is empty,
+# but the unit is still compiled, so every build of such an app needs Source\Bridge on the
+# library path - the build server's Release builds included.
+#
+# Smart Setup needs at least one package, so a small RTL-only one is generated from the three
+# framework-free units. The MCP server Claude talks to (Source\McpServer) is a developer tool
+# and is not built here.
+minimum required tmsbuild version: 2.0
+
+application:
+  id: gabrielmoraru.autopilot
+  name: Autopilot for Delphi
+  description: Bridge that lets an AI assistant drive a running VCL or FMX app over MCP (upstream, unmodified)
+  url: https://github.com/GabrielOnDelphi/Autopilot-for-Delphi
+  vcs protocol: git
+  docs: https://gabrielmoraru.com/my-delphi-code/autopilot-for-delphi/
+
+supported frameworks:
+  rtl:
+    ide since: delphi12
+    platforms:
+      - win32intel
+      - win64intel
+      - android64
+
+packages:
+  - AutopilotBridge: [runtime, rtl]
+
+package definitions:
+  AutopilotBridge:
+    framework type: NONE
+    description: Autopilot bridge core units
+    requires: rtl
+    files:
+      - source:
+          folder: Source\Bridge
+          include file mask: 'Autopilot.Bridge.Core.pas;Autopilot.Bridge.Log.pas;Autopilot.Bridge.Commands.pas'
+
+paths:
+  # Autopilot.Bridge.Fmx / .Vcl and the transports compile from source in the app.
+  extra library paths:
+    - Source\Bridge
